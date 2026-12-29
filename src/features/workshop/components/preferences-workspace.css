@@ -1,0 +1,60 @@
+/* Preferences are grouped form rows; values remain prototype-local. */
+.apple-workspace .preferences-workspace { min-width: 0; background: var(--workspace-canvas); }
+.apple-workspace .preferences-heading { padding: 25px 28px 23px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--workspace-separator); }
+.apple-workspace .preferences-heading h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-spacing: -.55px; }
+.apple-workspace .preferences-heading p { margin-top: 8px; font-size: .8125rem; line-height: 1.7; color: var(--workspace-secondary); }
+.apple-workspace .preferences-heading > span { display: inline-flex; align-items: center; gap: 7px; color: var(--workspace-secondary); font-size: .75rem; white-space: nowrap; }
+.apple-workspace .preferences-preview-note { display: flex; align-items: flex-start; gap: 10px; padding: 19px 28px; background: var(--workspace-surface); border-bottom: 1px solid var(--workspace-separator); }
+.apple-workspace .preferences-preview-note > svg { margin-top: 2px; color: var(--workspace-secondary); }
+.apple-workspace .preferences-preview-note p { max-width: 95ch; font-size: .8125rem; line-height: 1.8; color: var(--workspace-secondary); }
+.apple-workspace .preferences-form { padding: 0 28px 30px; max-width: 1200px; }
+.apple-workspace .preference-group { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 38px; padding: 31px 0; border-bottom: 1px solid var(--workspace-separator); }
+.apple-workspace .preference-group-description h2 { font-size: 1rem; font-weight: 600; line-height: 1.6; letter-spacing: -.15px; }
+.apple-workspace .preference-group-description p { margin-top: 7px; color: var(--workspace-secondary); font-size: .8125rem; line-height: 1.8; }
+.apple-workspace .preference-fields { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 17px 22px; }
+.apple-workspace .preference-fields .field-label { line-height: 1.8; }
+.apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select) { transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+.apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select):focus,
+.apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select):focus-visible { border-color: var(--workspace-accent); box-shadow: 0 0 0 3px #006bd624; outline: 2px solid transparent; outline-offset: 2px; }
+.apple-workspace .preferences-workspace input[aria-invalid="true"] { border-color: #b93829; }
+.apple-workspace .preferences-workspace input[aria-invalid="true"]:focus,
+.apple-workspace .preferences-workspace input[aria-invalid="true"]:focus-visible { border-color: #b93829; box-shadow: 0 0 0 3px #b9382924; }
+.apple-workspace .preferences-workspace :is(input, select):disabled { background: var(--workspace-surface); color: var(--workspace-muted); border-color: var(--workspace-separator); cursor: not-allowed; opacity: 1; }
+.apple-workspace .preference-field-error { color: #b93829; font-size: .75rem; font-weight: 400; line-height: 1.6; }
+.apple-workspace .preference-field-help { grid-column: 1 / -1; color: var(--workspace-secondary); font-size: .75rem; line-height: 1.8; }
+.apple-workspace .preference-interface { min-width: 0; }
+.apple-workspace .preference-checkbox { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: .875rem; line-height: 1.8; cursor: pointer; }
+.apple-workspace .preference-checkbox:has(input:disabled) { color: var(--workspace-muted); cursor: not-allowed; }
+.apple-workspace .preference-checkbox input { width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--workspace-accent); flex-shrink: 0; cursor: pointer; }
+.apple-workspace .preference-checkbox input:disabled { cursor: not-allowed; opacity: .55; }
+.apple-workspace .preference-interface > p { color: var(--workspace-secondary); font-size: .8125rem; line-height: 1.9; margin-top: 12px; max-width: 70ch; }
+.apple-workspace .preferences-save { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; }
+.apple-workspace .preferences-save p { font-size: .75rem; color: var(--workspace-secondary); line-height: 1.8; max-width: 65ch; }
+.apple-workspace .preferences-save-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.apple-workspace .preferences-save button { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select) { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select):focus,
+  .apple-workspace .preferences-workspace :is(input:not([type="checkbox"]), select):focus-visible { outline: 3px solid var(--workspace-accent); outline-offset: 2px; }
+  .apple-workspace .preferences-workspace input[aria-invalid="true"]:focus,
+  .apple-workspace .preferences-workspace input[aria-invalid="true"]:focus-visible { outline: 3px solid #b93829; outline-offset: 2px; }
+}
+@media (max-width: 1100px) {
+  .apple-workspace .preference-group { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .apple-workspace .preference-group-description p { max-width: 75ch; }
+}
+@media (max-width: 767px) {
+  .apple-workspace .preferences-heading { padding: 22px 18px; flex-wrap: wrap; gap: 14px; }
+  .apple-workspace .preferences-heading h1 { font-size: 1.375rem; }
+  .apple-workspace .preferences-preview-note { padding: 20px 18px; }
+  .apple-workspace .preferences-form { padding: 0 18px 28px; }
+  .apple-workspace .preference-group { padding-block: 25px; gap: 20px; }
+  .apple-workspace .preference-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .apple-workspace .preference-fields :is(input, select) { font-size: 1rem; min-height: 44px; }
+  .apple-workspace .preference-checkbox input { width: 21px; height: 21px; }
+  .apple-workspace .preferences-save { flex-wrap: wrap; gap: 17px; }
+  .apple-workspace .preferences-save-actions { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+  .apple-workspace .preferences-save button { min-height: 44px; }
+}

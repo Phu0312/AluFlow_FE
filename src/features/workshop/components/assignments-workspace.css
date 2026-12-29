@@ -1,0 +1,74 @@
+/* Assignment roster: all tasks remain visible within each person's work list. */
+.apple-workspace .assignments-workspace { min-width: 0; background: var(--workspace-canvas); }
+.apple-workspace .assignments-heading { padding: 25px 28px 23px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--workspace-separator); }
+.apple-workspace .assignments-heading h1 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.55px; font-weight: 600; }
+.apple-workspace .assignments-heading p { margin-top: 8px; color: var(--workspace-secondary); font-size: .8125rem; line-height: 1.7; }
+.apple-workspace .assignments-heading > button { flex-shrink: 0; }
+.apple-workspace .assignments-day { padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--workspace-surface); border-bottom: 1px solid var(--workspace-separator); }
+.apple-workspace .assignments-day > div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.apple-workspace .assignments-day svg { color: var(--workspace-secondary); }
+.apple-workspace .assignments-day strong { font-size: .875rem; font-weight: 550; }
+.apple-workspace .assignments-day :is(p, div > span) { font-size: .75rem; color: var(--workspace-secondary); }
+.apple-workspace .assignments-day p { display: flex; gap: 8px; flex-wrap: wrap; }
+.apple-workspace .assignments-register { padding: 27px 28px 30px; }
+.apple-workspace .assignments-register-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 26px; }
+.apple-workspace .assignments-register-heading h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.2px; }
+.apple-workspace .assignments-register-heading p { font-size: .8125rem; color: var(--workspace-secondary); margin-top: 6px; line-height: 1.8; max-width: 62ch; }
+.apple-workspace .assignment-state-summary { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.apple-workspace .assignment-state-summary li { display: inline-flex; align-items: center; gap: 7px; font-size: .75rem; color: var(--workspace-secondary); }
+.apple-workspace .assignment-state-summary strong { color: var(--workspace-text); font-weight: 550; font-variant-numeric: tabular-nums; }
+.apple-workspace .assignment-state-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--workspace-muted); }
+.apple-workspace .assignment-state-1 { background: var(--workspace-accent); }
+.apple-workspace .assignment-state-2 { background: var(--workspace-success); }
+.apple-workspace .assignment-person-group { display: grid; grid-template-columns: 205px minmax(0,1fr); gap: 22px; border-top: 1px solid var(--workspace-separator); }
+.apple-workspace .assignment-person { padding: 23px 0; display: flex; align-items: flex-start; gap: 12px; }
+.apple-workspace .assignment-initials { width: 34px; height: 34px; flex-shrink: 0; display: inline-grid; place-items: center; border-radius: 50%; background: var(--workspace-chrome); color: var(--workspace-secondary); font-size: .75rem; font-weight: 550; }
+.apple-workspace .assignment-person h3 { font-size: .875rem; font-weight: 550; line-height: 1.6; }
+.apple-workspace .assignment-person p { display: flex; flex-wrap: wrap; gap: 6px; font-size: .6875rem; color: var(--workspace-secondary); margin-top: 5px; }
+.apple-workspace .assignment-items { min-width: 0; list-style: none; margin: 0; padding: 0; }
+.apple-workspace .assignment-items > li + li { border-top: 1px solid var(--workspace-separator); }
+.apple-workspace .assignment-row { display: grid; grid-template-columns: minmax(0,1fr) 135px 112px 92px; gap: 18px; align-items: center; padding: 21px 0; min-height: 118px; border-radius: 3px; }
+.apple-workspace .assignment-task-content { min-width: 0; }
+.apple-workspace .assignment-task-content h4 { font-size: .875rem; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
+.apple-workspace .assignment-task-content p { font-size: .8125rem; color: var(--workspace-secondary); line-height: 1.7; margin-top: 4px; overflow-wrap: anywhere; }
+.apple-workspace .assignment-task-content > span { display: block; font-size: .6875rem; color: var(--workspace-secondary); margin-top: 5px; }
+.apple-workspace .assignment-time { display: inline-flex; align-items: center; gap: 7px; font-size: .75rem; color: var(--workspace-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.apple-workspace .assignment-task-state .status-badge { font-size: .6875rem; white-space: nowrap; }
+.apple-workspace .assignment-task-state .status-badge.neutral { background: var(--workspace-surface); color: var(--workspace-secondary); }
+.apple-workspace .assignment-task-action { display: flex; justify-content: flex-end; }
+.apple-workspace .assignment-task-action button { font-size: .75rem !important; min-width: 86px; justify-content: center; padding-inline: 9px; }
+.apple-workspace .assignment-complete-label { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--workspace-success); }
+.apple-workspace .assignment-finished .assignment-task-content h4 { color: var(--workspace-secondary); }
+.apple-workspace .assignments-boundary { border-top: 1px solid var(--workspace-separator); padding-top: 22px; color: var(--workspace-secondary); font-size: .75rem; line-height: 1.8; }
+.apple-workspace .assignments-empty { padding: 36px 0; color: var(--workspace-secondary); font-size: .875rem; }
+@media (max-width: 1279px) {
+  .apple-workspace .assignment-person-group { grid-template-columns: 180px minmax(0,1fr); gap: 20px; }
+  .apple-workspace .assignment-row { grid-template-columns: minmax(0,1fr) auto; gap: 12px 20px; }
+  .apple-workspace .assignment-task-content { grid-column: 1; grid-row: 1; }
+  .apple-workspace .assignment-time { grid-column: 1; grid-row: 2; }
+  .apple-workspace .assignment-task-state { grid-column: 2; grid-row: 1; justify-self: end; }
+  .apple-workspace .assignment-task-action { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 767px) {
+  .apple-workspace .assignments-heading { padding: 22px 18px; flex-wrap: wrap; gap: 16px; }
+  .apple-workspace .assignments-heading h1 { font-size: 1.375rem; }
+  .apple-workspace .assignments-heading > button { margin-left: auto; }
+  .apple-workspace .assignments-day { padding: 20px 18px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .apple-workspace .assignments-register { padding: 24px 18px 28px; }
+  .apple-workspace .assignments-register-heading { gap: 17px; margin-bottom: 23px; }
+  .apple-workspace .assignment-state-summary { gap: 12px 15px; }
+  .apple-workspace .assignment-person-group { display: block; }
+  .apple-workspace .assignment-person { padding: 20px 0 0; align-items: center; }
+  .apple-workspace .assignment-person p { font-size: .75rem; }
+  .apple-workspace .assignment-person h3 { font-size: .9375rem; }
+  .apple-workspace .assignment-row { gap: 14px 12px; padding: 18px 0 22px; }
+  .apple-workspace .assignment-task-content { grid-column: 1 / -1; }
+  .apple-workspace .assignment-task-content > span { font-size: .75rem; }
+  .apple-workspace .assignment-time { grid-column: 1; grid-row: 2; }
+  .apple-workspace .assignment-task-state { grid-column: 2; grid-row: 2; }
+  .apple-workspace .assignment-task-state .status-badge { font-size: .75rem; }
+  .apple-workspace .assignment-task-action { grid-row: 3; grid-column: 1 / -1; }
+  .apple-workspace .assignment-task-action button { min-height: 44px; min-width: 104px; font-size: .8125rem !important; }
+  .apple-workspace .assignment-task-action .assignment-complete-label { min-height: 44px; }
+  .apple-workspace .assignments-workspace .form-stack :is(input, select) { font-size: 1rem; min-height: 44px; }
+}

@@ -1,0 +1,134 @@
+/* App shell shared by all routes; individual legacy page layouts are unchanged. */
+.workshop-app.apple-workspace { min-height: 100dvh; background: var(--workspace-canvas); color: var(--workspace-text); }
+.apple-workspace > .sidebar,
+.apple-workspace.mobile-navigation-panel { background: var(--workspace-chrome); color: var(--workspace-text); padding: 24px 14px 16px; display: flex; flex-direction: column; gap: 0; }
+.apple-workspace > .sidebar { width: var(--workspace-sidebar-width); border-right: 1px solid var(--workspace-border); z-index: 30; }
+.apple-workspace .brand { padding: 0 10px; font-size: 23px; line-height: 1; font-weight: 680; letter-spacing: -.9px; gap: 9px; min-height: 33px; }
+.apple-workspace .brand-symbol { width: 31px; height: 31px; border-radius: 8px; background: var(--workspace-text); color: white; }
+.apple-workspace .brand-wordmark { color: var(--workspace-text); }
+.apple-workspace .workspace-switch { padding: 10px; margin: 26px 0 13px; gap: 9px; border: 0; background: #ffffff99; border-radius: 9px; }
+.apple-workspace .workspace-monogram { display: grid; place-items: center; background: #e0e0e6; color: #5c606b; font-size: 13px; font-weight: 600; width: 31px; height: 31px; border-radius: 7px; }
+.apple-workspace .workspace-switch strong { font-size: .8125rem; font-weight: 550; }
+.apple-workspace .workspace-switch small { font-size: .6875rem; color: var(--workspace-secondary); margin-top: 2px; }
+.apple-workspace > .sidebar > nav,
+.apple-workspace.mobile-navigation-panel > nav { overflow: auto; overscroll-behavior: contain; flex: 1; scrollbar-width: thin; margin: 0; }
+.apple-workspace .nav-section-label { padding: 13px 11px 7px; margin: 0 !important; color: var(--workspace-secondary); font-size: .6875rem; letter-spacing: 0; font-weight: 550; text-transform: none; }
+.apple-workspace .navigation-group + .navigation-group { margin-top: 7px; }
+.apple-workspace .nav-item { min-height: 37px; margin: 2px 0; padding: 7px 11px; gap: 10px; border-radius: 7px; font-size: .875rem; font-weight: 400; color: var(--workspace-text) !important; }
+.apple-workspace .nav-item > svg { color: #747782; }
+.apple-workspace .nav-item small { background: none; color: var(--workspace-secondary); font-size: .75rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+.apple-workspace .nav-item.active { color: white !important; background: var(--workspace-accent); font-weight: 550; }
+.apple-workspace .nav-item.active > svg,
+.apple-workspace .nav-item.active small { color: white; }
+.apple-workspace .sidebar-bottom { padding-top: 18px; }
+.apple-workspace .support-button { min-height: 32px; padding: 5px 10px; gap: 10px; font-size: .75rem !important; color: var(--workspace-secondary); }
+.apple-workspace .sidebar-demo { display: flex; align-items: center; gap: 7px; padding: 9px 11px 12px; font-size: .625rem; color: var(--workspace-secondary); }
+.apple-workspace .sidebar-demo i { width: 5px; height: 5px; border-radius: 50%; background: #9699a3; }
+.apple-workspace .sidebar-user { display: flex; align-items: center; gap: 9px; width: 100%; background: none; border: 0; border-top: 1px solid var(--workspace-border); padding: 14px 8px 0; text-align: left; color: var(--workspace-text); border-radius: 0; }
+.apple-workspace .sidebar-user .user-avatar { width: 31px; height: 31px; background: #e0e0e7; color: #5c606b; font-size: .625rem; }
+.apple-workspace .sidebar-user strong { font-size: .75rem; font-weight: 550; }
+.apple-workspace .sidebar-user small { color: var(--workspace-secondary); font-size: .6875rem; }
+.apple-workspace .workspace-main { margin-left: var(--workspace-sidebar-width); min-width: 0; background: var(--workspace-canvas); }
+.apple-workspace .workspace-main > main { flex: 1; min-width: 0; scroll-margin-top: 78px; }
+.apple-workspace .topbar { position: sticky; top: 0; z-index: 25; height: var(--workspace-toolbar-height); min-height: var(--workspace-toolbar-height); padding: 0 26px; gap: 16px; border-bottom: 1px solid var(--workspace-separator); background: #ffffffed; backdrop-filter: blur(16px) saturate(130%); }
+.apple-workspace .topbar-start { gap: 15px; min-width: 0; }
+.apple-workspace .toolbar-view-title { font-size: 1.125rem; line-height: 1.2; font-weight: 600; letter-spacing: -.4px; color: var(--workspace-text); }
+.apple-workspace .topbar-actions { gap: 12px; }
+.apple-workspace .global-search { border: 1px solid var(--workspace-separator); border-radius: 7px; background: var(--workspace-surface); padding: 0 9px; gap: 7px; color: var(--workspace-secondary); }
+.apple-workspace .global-search input { width: 118px; font-size: .75rem; min-height: 31px; padding: 3px 0; color: var(--workspace-text); }
+.apple-workspace .global-search input::placeholder { color: var(--workspace-secondary); opacity: 1; }
+.apple-workspace .global-search kbd { border: 0; background: none; padding: 0; color: var(--workspace-secondary); font-size: .625rem; }
+.apple-workspace .notification-dot { background: #c76252; width: 5px; height: 5px; }
+.apple-workspace .toolbar-create { min-height: 33px; padding: 7px 11px; font-size: .75rem !important; }
+.apple-workspace .mobile-menu,
+.apple-workspace .mobile-search-button { display: none; }
+.apple-workspace .header-popover,
+.apple-workspace .search-results { border: 1px solid var(--workspace-border); border-radius: 10px; background: var(--workspace-canvas); box-shadow: 0 12px 35px #1725381a; padding: 17px; color: var(--workspace-text); }
+.apple-workspace .header-popover { width: 350px; top: calc(100% + 13px); }
+.apple-workspace .header-popover .panel-heading h2 { font-size: .9375rem; }
+.apple-workspace .header-popover p { font-size: .8125rem; border-color: var(--workspace-separator); }
+.apple-workspace .header-popover p small { font-size: .75rem; color: var(--workspace-secondary); }
+.apple-workspace .search-results { right: -1px; top: calc(100% + 12px); width: 360px; max-height: 380px; }
+.apple-workspace .search-results-label { font-size: .75rem; color: var(--workspace-secondary); margin-bottom: 7px; }
+.apple-workspace .search-results button { padding: 11px 4px; min-height: 53px; border-color: var(--workspace-separator); font-size: .8125rem; color: var(--workspace-text); }
+.apple-workspace .search-results button small { font-size: .75rem; color: var(--workspace-secondary); }
+.apple-workspace .search-empty { font-size: .8125rem; }
+.apple-workspace .app-footer { padding: 14px 26px; border-top: 1px solid var(--workspace-separator); color: var(--workspace-secondary); font-size: .6875rem; background: white; }
+.apple-workspace .demo-dot { width: 5px; height: 5px; background: #9699a3; }
+.apple-workspace .toast { left: calc(50% + 112px); background: #293343; padding: 13px 15px; font-size: .8125rem; border-radius: 10px; }
+.apple-workspace .skip-link { color: white; background: var(--workspace-accent); }
+.workshop-app.apple-workspace.sidebar-collapsed { --workspace-sidebar-width: 76px; }
+.apple-workspace.sidebar-collapsed > .sidebar { width: 76px; padding: 24px 10px 16px; }
+.apple-workspace.sidebar-collapsed .brand { padding: 0; justify-content: center; }
+.apple-workspace.sidebar-collapsed .brand-wordmark,
+.apple-workspace.sidebar-collapsed .workspace-switch,
+.apple-workspace.sidebar-collapsed .nav-section-label,
+.apple-workspace.sidebar-collapsed .nav-item > span,
+.apple-workspace.sidebar-collapsed .nav-item small,
+.apple-workspace.sidebar-collapsed .sidebar-demo,
+.apple-workspace.sidebar-collapsed .support-button > span,
+.apple-workspace.sidebar-collapsed .sidebar-user > span:nth-child(2),
+.apple-workspace.sidebar-collapsed .sidebar-user > svg { display: none; }
+.apple-workspace.sidebar-collapsed .sidebar > nav { margin-top: 30px; }
+.apple-workspace.sidebar-collapsed .navigation-group + .navigation-group { margin-top: 16px; }
+.apple-workspace.sidebar-collapsed .nav-item { min-height: 40px; justify-content: center; padding: 9px; }
+.apple-workspace.sidebar-collapsed .sidebar-user > .avatar { display: inline-grid; }
+.apple-workspace.sidebar-collapsed .sidebar-user { justify-content: center; padding: 14px 0 0; }
+.apple-workspace.sidebar-collapsed .support-button { justify-content: center; padding: 10px; }
+.apple-workspace .mobile-search-results .search-results { position: static; width: 100%; margin-top: 18px; border: 0; padding: 0; border-radius: 0; box-shadow: none; max-height: 45dvh; }
+.apple-workspace.navigation-backdrop { position: fixed; inset: 0; z-index: 80; background: #17223266; min-height: 0; }
+.apple-workspace.mobile-navigation-panel { position: fixed; z-index: 81; inset: 0 auto 0 0; width: min(292px, calc(100vw - 48px)); height: 100dvh; padding-top: max(26px, env(safe-area-inset-top)); padding-bottom: max(18px, env(safe-area-inset-bottom)); border-right: 1px solid var(--workspace-border); box-shadow: 12px 0 35px #1725381a; outline: none; min-height: 0; overflow: auto; transform: translateX(0); }
+.apple-workspace .navigation-close { position: absolute; top: 18px; right: 10px; }
+.apple-workspace.mobile-navigation-panel .brand { margin-right: 25px; }
+.apple-workspace.mobile-navigation-panel[data-state="open"] { animation: workspace-navigation-enter 260ms var(--workspace-ease-drawer); }
+.apple-workspace.mobile-navigation-panel[data-state="closed"] { animation: workspace-navigation-exit 190ms var(--workspace-ease-out); }
+@keyframes workspace-navigation-enter { from { transform: translateX(-100%); } }
+@keyframes workspace-navigation-exit { to { transform: translateX(-100%); } }
+@media (hover: hover) and (pointer: fine) {
+  .apple-workspace .nav-item:not(.active):hover { color: var(--workspace-text) !important; background: #e4e5e9; }
+  .apple-workspace .nav-item.active:hover { background: var(--workspace-accent-hover); }
+  .apple-workspace .support-button:hover { background: #e4e5e9; color: var(--workspace-text); }
+}
+@media (max-width: 1050px) and (min-width: 768px) { .workshop-app.apple-workspace:not(.sidebar-collapsed) { --workspace-sidebar-width: 206px; }.apple-workspace .toolbar-view-title { font-size: 1rem; }.apple-workspace .global-search input { width: 95px; }.apple-workspace .topbar { padding: 0 20px; gap: 10px; } }
+@media (max-width: 767px) {
+  .apple-workspace > .sidebar { display: none !important; }
+  .apple-workspace .workspace-main,
+  .apple-workspace.sidebar-collapsed .workspace-main { margin-left: 0; }
+  .apple-workspace .topbar { height: 62px; min-height: 62px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); gap: 7px; }
+  .apple-workspace .topbar-start { gap: 5px; }
+  .apple-workspace .toolbar-view-title { font-size: 1rem; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -.3px; }
+  .apple-workspace .topbar-actions { gap: 0; }
+  .apple-workspace .mobile-menu,
+  .apple-workspace .mobile-search-button { display: inline-flex; }
+  .apple-workspace .desktop-sidebar-toggle,
+  .apple-workspace .global-search,
+  .apple-workspace .notification-button { display: none; }
+  .apple-workspace .toolbar-create { min-width: 36px; min-height: 36px; width: 36px; padding: 0; margin-left: 3px; position: relative; }
+  .apple-workspace .toolbar-create::before { content: ''; position: absolute; inset: -4px; }
+  .apple-workspace .toolbar-create span { display: none; }
+  .apple-workspace .app-footer { padding: 14px 18px max(14px, env(safe-area-inset-bottom)); font-size: .625rem; flex-wrap: wrap; }
+  .apple-workspace .toast { left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); }
+  .apple-workspace.mobile-navigation-panel .nav-item { min-height: 42px; }
+  .apple-workspace.mobile-navigation-panel .nav-item > span,
+  .apple-workspace.mobile-navigation-panel .nav-section-label,
+  .apple-workspace.mobile-navigation-panel .sidebar-user > span { display: initial; }
+  .apple-workspace.mobile-navigation-panel .workspace-switch { display: flex; }
+  .apple-workspace.mobile-navigation-panel .sidebar-user .avatar { display: grid; }
+  .apple-workspace.mobile-navigation-panel .sidebar-demo { font-size: .6875rem; }
+  .apple-workspace .header-popover { top: 65px; right: 12px; width: min(350px, calc(100vw - 24px)); }
+}
+@media (max-width: 374px) { .apple-workspace .topbar { padding: 0 7px; }.apple-workspace .toolbar-view-title { font-size: .9375rem; }.apple-workspace .topbar-start { gap: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .apple-workspace.mobile-navigation-panel[data-state] { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .apple-workspace .topbar { background: var(--workspace-canvas); backdrop-filter: none; }
+}
+@media print { .apple-workspace .workspace-main { margin-left: 0; }.apple-workspace .topbar { display: none; } }
+.apple-workspace.workspace-loading { min-height: 100dvh; display: grid; place-items: center; background: var(--workspace-canvas); color: var(--workspace-secondary); font-size: .875rem; }
+.apple-workspace .navigation-notifications { display: none; }
+.apple-workspace.mobile-navigation-panel .navigation-notifications { display: flex; }
+.apple-workspace .navigation-notification-dot { width: 5px; height: 5px; border-radius: 50%; background: #c76252; margin-left: auto; }
+.apple-workspace .mobile-notifications p { padding: 14px 0; border-bottom: 1px solid var(--workspace-separator); font-size: .8125rem; }
+.apple-workspace .mobile-notifications small { display: block; color: var(--workspace-secondary); margin-top: 5px; font-size: .75rem; }
+.apple-workspace .mobile-notifications .secondary-button { margin-top: 20px; }
